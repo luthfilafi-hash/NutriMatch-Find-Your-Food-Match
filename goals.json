@@ -1,0 +1,188 @@
+[
+  {
+    "name": "Gym and fitness",
+    "icon": "dumbbell",
+    "goals": [
+      {
+        "name": "Muscle gain",
+        "reason": "Protein-rich foods supply the building blocks for muscle repair after resistance training.",
+        "tip": "Include a protein source at each meal.",
+        "foods": [7, 2, 11, 9, 16, 8, 14, 18]
+      },
+      {
+        "name": "Fat loss",
+        "reason": "Protein and fibre can help meals feel satisfying as you work toward a sustainable energy intake.",
+        "tip": "Pair a protein source with vegetables at lunch.",
+        "foods": [7, 9, 11, 8, 12, 5, 19, 22]
+      },
+      {
+        "name": "Pre-workout",
+        "reason": "Carbohydrate foods help fuel activity, especially before longer sessions.",
+        "tip": "Choose a familiar snack and allow time to digest.",
+        "foods": [3, 4, 15, 10, 23, 13, 9, 20]
+      },
+      {
+        "name": "Post-workout recovery",
+        "reason": "Combine carbohydrates to replenish energy with protein for muscle repair.",
+        "tip": "Try yogurt with oats and sliced banana after training.",
+        "foods": [9, 3, 4, 2, 7, 11, 15, 21]
+      },
+      {
+        "name": "Endurance",
+        "reason": "Carbohydrates supply working muscles with energy during sustained exercise.",
+        "tip": "Build meals around grains or potatoes on longer training days.",
+        "foods": [4, 3, 10, 15, 20, 23, 13, 14]
+      }
+    ]
+  },
+  {
+    "name": "Health-conscious eating",
+    "icon": "heart",
+    "goals": [
+      {
+        "name": "Heart health",
+        "reason": "Unsaturated fats, whole grains and fibre support a heart-conscious eating pattern.",
+        "tip": "Use avocado or unsalted nuts in place of some saturated fats.",
+        "foods": [1, 2, 4, 6, 8, 14, 17, 12]
+      },
+      {
+        "name": "Blood sugar balance",
+        "reason": "Fibre and protein can slow digestion when eaten with carbohydrate foods.",
+        "tip": "Pair whole grains with beans or tofu and consider portion sizes.",
+        "foods": [8, 14, 11, 9, 6, 5, 12, 20]
+      },
+      {
+        "name": "Digestive health",
+        "reason": "A variety of fibre-rich plant foods supports regular bowel movements.",
+        "tip": "Increase fibre gradually and drink water regularly.",
+        "foods": [4, 8, 14, 1, 10, 12, 17, 23]
+      },
+      {
+        "name": "Blood pressure",
+        "reason": "Potassium-containing foods complement a lower-sodium eating pattern.",
+        "tip": "Choose unsalted seeds and rinse canned legumes. Ask about potassium limits if you have kidney disease.",
+        "foods": [3, 10, 5, 1, 8, 9, 12, 13]
+      },
+      {
+        "name": "Bone strength",
+        "reason": "Calcium-rich foods and adequate protein help maintain bone tissue.",
+        "tip": "Choose calcium-set tofu and check its label for the calcium content.",
+        "foods": [11, 21, 9, 6, 12, 14, 16, 2]
+      },
+      {
+        "name": "Immunity",
+        "reason": "Vitamin C, protein and other essential nutrients support normal immune function.",
+        "tip": "Add red pepper or citrus to a meal with legumes.",
+        "foods": [19, 13, 22, 12, 5, 7, 14, 18]
+      },
+      {
+        "name": "Cholesterol",
+        "reason": "Soluble fibre and unsaturated fats can support healthy blood cholesterol levels.",
+        "tip": "Add oats to breakfast and try lentils in a favourite soup.",
+        "foods": [4, 8, 14, 1, 6, 18, 2, 23]
+      }
+    ]
+  },
+  {
+    "name": "Life stages",
+    "icon": "users",
+    "goals": [
+      {
+        "name": "Kids",
+        "reason": "Varied foods provide energy, protein and micronutrients for growing children.",
+        "tip": "Use age-appropriate textures and cook foods until easy to chew.",
+        "foods": [3, 4, 9, 10, 8, 16, 12, 21]
+      },
+      {
+        "name": "Teens",
+        "reason": "Protein, calcium and iron help meet the demands of adolescence.",
+        "tip": "Try a yogurt and fruit snack or a lentil grain bowl.",
+        "foods": [9, 21, 7, 8, 11, 4, 13, 16]
+      },
+      {
+        "name": "Pregnancy",
+        "reason": "Folate, iron, choline and protein support changing nutritional needs.",
+        "tip": "Wash produce, choose pasteurised dairy and fully cook eggs, fish and poultry.",
+        "foods": [8, 5, 16, 9, 7, 13, 14, 2]
+      },
+      {
+        "name": "Seniors",
+        "reason": "Protein-rich meals and calcium sources support muscle and bone maintenance.",
+        "tip": "Choose softer textures when chewing is difficult.",
+        "foods": [9, 2, 16, 11, 8, 21, 10, 4]
+      }
+    ]
+  },
+  {
+    "name": "Lifestyle",
+    "icon": "coffee",
+    "goals": [
+      {
+        "name": "Vegan",
+        "reason": "These plant foods bring variety to meals built around grains, legumes, fruits and vegetables.",
+        "tip": "Combine beans, grains and vegetables, and plan a reliable vitamin B12 source.",
+        "foods": [11, 8, 14, 20, 18, 4, 5, 1]
+      },
+      {
+        "name": "Vegetarian",
+        "reason": "Plant foods, eggs and dairy offer a variety of protein and calcium sources.",
+        "tip": "Alternate tofu, eggs and beans across the week.",
+        "foods": [11, 8, 9, 16, 14, 6, 20, 5]
+      },
+      {
+        "name": "Halal-friendly",
+        "reason": "These simple plant foods can form the base of halal-friendly meals.",
+        "tip": "Check ingredients and certification for packaged or prepared versions.",
+        "foods": [8, 14, 15, 20, 3, 10, 12, 1]
+      },
+      {
+        "name": "Budget-friendly",
+        "reason": "Everyday staples can provide filling meals at a lower cost.",
+        "tip": "Batch-cook legumes and freeze portions for later.",
+        "foods": [4, 8, 14, 15, 16, 3, 10, 23]
+      },
+      {
+        "name": "Quick and easy",
+        "reason": "These foods work well in meals with minimal preparation.",
+        "tip": "Keep cooked grains and rinsed canned chickpeas ready for a quick bowl.",
+        "foods": [9, 3, 1, 6, 17, 5, 14, 23]
+      },
+      {
+        "name": "High-energy for students",
+        "reason": "Carbohydrates and satisfying fats help fuel busy study days.",
+        "tip": "Pack a banana with almonds for an easy between-class snack.",
+        "foods": [3, 4, 6, 1, 23, 18, 14, 9]
+      }
+    ]
+  },
+  {
+    "name": "Wellness goals",
+    "icon": "sprout",
+    "goals": [
+      {
+        "name": "Better sleep",
+        "reason": "A regular evening meal can support a consistent sleep routine. These foods suit a balanced supper.",
+        "tip": "Try a comfortable portion and allow time to digest before bed.",
+        "foods": [4, 9, 21, 6, 18, 3, 11, 15]
+      },
+      {
+        "name": "Focus and memory",
+        "reason": "Balanced meals provide energy and nutrients such as choline and omega-3 fats for brain function.",
+        "tip": "Include a protein source alongside whole grains at breakfast.",
+        "foods": [16, 2, 4, 17, 18, 6, 8, 5]
+      },
+      {
+        "name": "Skin health",
+        "reason": "Vitamin C supports collagen production, while protein and fats help maintain skin tissue.",
+        "tip": "Pair colourful produce with a protein source.",
+        "foods": [19, 13, 22, 12, 1, 6, 2, 11]
+      },
+      {
+        "name": "Energy boost",
+        "reason": "Carbohydrates provide fuel, while protein and fats help make meals satisfying.",
+        "tip": "Pair fruit with yogurt or oats for a balanced snack.",
+        "foods": [3, 4, 10, 15, 9, 14, 20, 6]
+      }
+    ]
+  }
+]
