@@ -57,8 +57,14 @@ export function home() {
     "Oats contain beta-glucan, a soluble fibre that helps support healthy cholesterol levels.",
     "The orange colour in sweet potatoes comes from beta-carotene, which your body can turn into vitamin A.",
   ];
-  return `<section class="hero"><div class="hero-text"><span class="eyebrow hero-label">${icon("sprout", 15)} YOUR NUTRITION COMPANION</span><h1>Find your<br><em>food match.</em></h1><p>Explore everyday foods, uncover their nutrients, and discover what works for you.</p><div class="actions">${link("/explore", "Explore foods", "primary", "arrow-right")}${link("/quiz", icon("sparkles", 17) + " Take the quiz", "outline", null)}</div></div><div class="hero-art" role="img" aria-label="Fresh avocado, broccoli, carrots and citrus on a green tabletop"><span class="food-sticker"><i></i> Avocado <span>Healthy fats</span></span></div></section>
- <section class="section"><div class="section-head"><div><div class="eyebrow"><i></i> EXPLORE NUTRIMATCH</div><h2>Your nutrition toolkit</h2></div></div><div class="tool-grid">${tools.map(([url, ic, title, copy, color]) => `<a class="tool ${color}" href="./${url}"><div class="tool-top"><span class="tool-icon">${icon(ic, 26)}</span>${icon("arrow-up-right", 18)}</div><h3>${title}</h3><p>${copy}</p></a>`).join("")}</div></section>
+  return `<section class="hero"><div class="hero-text"><span class="eyebrow hero-label">${icon("sprout", 15)} YOUR NUTRITION COMPANION</span><h1>Find your<br><em>food match.</em></h1><p>Explore everyday foods, uncover their nutrients, and discover what works for you.</p><div class="actions">${link("/explore", "Explore foods", "primary", "arrow-right")}${link("/quiz", icon("sparkles", 17) + " Take the quiz", "outline", null)}</div></div><div class="hero-art">
+   <a class="hero-profile" href="./food?i=1" aria-label="Explore avocado nutrition">
+     <span class="profile-leaf">${icon("leaf",22)}</span>
+     <span><strong>Avocado</strong><small>${food(1).calories} kcal · ${food(1).macros.fibre} g fibre per 100 g</small></span>
+     ${icon("arrow-up-right",18)}
+   </a>
+ </div></section>
+ <section class="section"><div class="section-head"><div><div class="eyebrow"><i></i> EXPLORE NUTRIMATCH</div><h2>Your nutrition toolkit</h2></div><button class="quick-search" aria-label="Search foods" type="button" data-search>${icon("search",18)} Search foods <kbd>/</kbd></button></div><div class="tool-grid">${tools.map(([url, ic, title, copy, color]) => `<a class="tool ${color}" href="./${url}"><div class="tool-top"><span class="tool-icon">${icon(ic, 26)}</span>${icon("arrow-up-right", 18)}</div><h3>${title}</h3><p>${copy}</p></a>`).join("")}</div></section>
  <section class="section" id="featured-foods" aria-label="Featured foods"></section>
  <section class="section daily"><div class="daily-feature"><div><div class="eyebrow">${icon("calendar-days", 15)} FOOD OF THE DAY</div><h2>${f.name}</h2><p>${f.health_benefits}</p><a class="textlink" href="./food?i=${f.id}">Explore food ${icon("arrow-right", 15)}</a></div><div class="day-thumb">${thumbnail(f)}</div></div><div class="fact"><span class="eyebrow">${icon("lightbulb", 17)} DID YOU KNOW?</span><h2>A bite of knowledge</h2><p>${facts[day % facts.length]}</p></div></section>`;
 }

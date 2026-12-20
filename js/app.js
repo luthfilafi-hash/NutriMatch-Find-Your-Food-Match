@@ -128,6 +128,7 @@ document.querySelector("#hamburger").onclick = (e) => {
 };
 function theme(value) {
   document.documentElement.dataset.theme = value;
+  document.querySelector('meta[name="theme-color"]').content = value === "dark" ? "#081914" : "#f8faf4";
   document.querySelector("#theme").innerHTML = icon(
     value === "dark" ? "moon" : "sun",
     19,
@@ -148,6 +149,7 @@ document.querySelector("#theme").onclick = () => {
 const main = document.querySelector("#main");
 let route, ui;
 function renderPage() {
+  document.querySelector(".food-finder[open]")?.close();
   ui?.unmountPage();
   main.oninput = null;
   path = currentPath();
@@ -253,4 +255,49 @@ window.addEventListener("popstate", () => {
 import("../assets/ui/site.js").then(({mount}) => {
   ui = mount(foods, navigate, siteUrl);
   ui.render(path);
+});
+
+// Quick lookup stays available from every page via the slash key.
+const finder = document.createElement("dialog");
+finder.className = "food-finder";
+finder.setAttribute("aria-label", "Search foods");
+finder.innerHTML = `<div class="finder-top">${icon("search")}
+  <input type="search" autofocus placeholder="Search foods" aria-label="Search food names">
+  <button class="round" aria-label="Close search">${icon("x",16)}</button>
+</div><div class="matches"></div>`;
+document.body.append(finder);
+const searchInput = finder.querySelector("input");
+const matches = finder.querySelector(".matches");
+function showMatches() {
+  const term = searchInput.value.trim().toLowerCase();
+  const results = foods.filter(f => f.name.toLowerCase().includes(term)).slice(0, 6);
+  matches.innerHTML = results.map(f => `<a href="./food?i=${f.id}">
+    <img src="${f.image}" alt=""><strong>${f.name}</strong>
+    <small>${f.calories} kcal / 100 g</small>${icon("arrow-up-right",16)}</a>`).join("") ||
+    '<p role="status">No matches. Try another food name.</p>';
+}
+function openFinder() {
+  searchInput.value = "";
+  showMatches();
+  finder.showModal();
+  searchInput.focus();
+}
+finder.querySelector("button").onclick = () => finder.close();
+searchInput.oninput = showMatches;
+searchInput.onkeydown = event => {
+  if (event.key === "Enter") matches.querySelector("a")?.click();
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    matches.querySelector("a")?.focus();
+  }
+};
+main.addEventListener("click", event => {
+  if (event.target.closest("[data-search]")) openFinder();
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "/" || event.ctrlKey || event.altKey || event.metaKey ||
+      event.target.closest("input, select, textarea, [contenteditable]") ||
+      document.querySelector("dialog[open]")) return;
+  event.preventDefault();
+  openFinder();
 });
