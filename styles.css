@@ -1628,3 +1628,30 @@ thead th {background:var(--pale);font-family:var(--display);font-size:1.26rem;te
   .dashboard-title .textlink {font-size:.78rem}
   .campaign h1 {text-shadow:0 2px 16px #0006}
 }
+
+/* Browse and compare across search and filter changes. */
+.food-lanes {margin-bottom:18px}
+.food-lanes [aria-pressed=true],.compare-pick[aria-pressed=true] {background:var(--primary);color:var(--on-primary)}
+#results .food-card {display:flex;flex-direction:column}
+#results .food-card>a {height:auto;flex:1}
+.compare-pick {
+  padding:11px 4px;display:flex;align-items:center;gap:6px;
+  justify-content:center;border-top:1px solid var(--border);
+  font-weight:700;font-size:.83rem;color:var(--primary)
+}
+.compare-pick:hover {background:var(--pale);color:var(--ink)}
+.compare-pick:focus-visible {outline-offset:-4px}
+#comparison-tray:not([hidden]) {
+  display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+  position:sticky;bottom:12px;z-index:4;width:fit-content;margin:14px auto 0;
+  padding:10px;border:1px solid var(--border);background:var(--surface);
+  border-radius:12px;box-shadow:0 8px 35px #0004
+}
+#comparison-tray .chip {padding:7px;font-size:.8rem}
+#comparison-tray .btn {min-height:36px;padding:8px 12px}
+.new-arrivals {grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1110px){.new-arrivals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+  .new-arrivals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .food-lanes .chip {font-size:.8rem;padding:8px 10px}
+}

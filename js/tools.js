@@ -1,5 +1,6 @@
 import {
   planKey,
+  param,
   foods,
   food,
   groups,
@@ -21,12 +22,15 @@ const sel = (id, list, val) =>
 const foodSelect = (id, selected, empty = "Choose a food") =>
   `<select aria-label="${empty}" id="${id}"><option value="">${empty}</option>${foods.map((f) => `<option value="${f.id}" ${f.id == selected ? "selected" : ""}>${f.name}</option>`).join("")}</select>`;
 export function compare() {
+  const requested = (param("foods") || "").split(",").map(Number).filter(id => food(id));
+  const ids = [...new Set(requested)].slice(0,3);
+  const initial = ids.length >= 2 ? [ids[0],ids[1],ids[2] || 0] : [7,2,0];
   return (
     heading(
       "Compare foods",
       "Compare two or three 100 g portions and see how much protein each delivers per calorie.",
     ) +
-    `<div class="panel"><div class="compare-select">${[7, 2, 0].map((id, i) => field("Food " + (i + 1), foodSelect("compare" + i, id, i === 2 ? "Optional third food" : "Choose a food"))).join("")}</div><div id="comparison" aria-live="polite"></div></div>`
+    `<div class="panel"><div class="compare-select">${initial.map((id, i) => field("Food " + (i + 1), foodSelect("compare" + i, id, i === 2 ? "Optional third food" : "Choose a food"))).join("")}</div><div id="comparison" aria-live="polite"></div></div>`
   );
 }
 export function initCompare() {

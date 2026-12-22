@@ -19,7 +19,10 @@
       "potassium": 485.0,
       "calcium": 12.0
     },
-    "tags": ["High fibre", "Vegan"],
+    "tags": [
+      "High fibre",
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Creamy and rich in unsaturated fats, avocado also supplies fibre and potassium.",
@@ -46,11 +49,16 @@
       "potassium": 384.0,
       "calcium": 15.0
     },
-    "tags": ["High protein", "Low carb"],
+    "tags": [
+      "High protein",
+      "Low carb"
+    ],
     "vegan": false,
     "vegetarian": false,
     "health_benefits": "Protein supports muscle repair, while salmon supplies long-chain omega-3 fats.",
-    "allergens": ["fish"],
+    "allergens": [
+      "fish"
+    ],
     "image": "/assets/food-2.webp"
   },
   {
@@ -73,7 +81,9 @@
       "potassium": 358.0,
       "calcium": 5.0
     },
-    "tags": ["Vegan"],
+    "tags": [
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Easy-to-digest carbohydrates and potassium make bananas a handy activity snack.",
@@ -100,11 +110,17 @@
       "potassium": 362.0,
       "calcium": 52.0
     },
-    "tags": ["High protein", "High fibre", "Vegan"],
+    "tags": [
+      "High protein",
+      "High fibre",
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Oats supply beta-glucan, a soluble fibre that supports healthy cholesterol levels.",
-    "allergens": ["gluten"],
+    "allergens": [
+      "gluten"
+    ],
     "image": "/assets/food-4.webp"
   },
   {
@@ -127,7 +143,10 @@
       "potassium": 558.0,
       "calcium": 99.0
     },
-    "tags": ["Low carb", "Vegan"],
+    "tags": [
+      "Low carb",
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Leafy spinach adds folate and iron to meals, along with vitamin C.",
@@ -154,11 +173,17 @@
       "potassium": 733.0,
       "calcium": 269.0
     },
-    "tags": ["High protein", "High fibre", "Vegan"],
+    "tags": [
+      "High protein",
+      "High fibre",
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Almonds offer vitamin E, plant protein and satisfying unsaturated fats.",
-    "allergens": ["nuts"],
+    "allergens": [
+      "nuts"
+    ],
     "image": "/assets/food-6.webp"
   },
   {
@@ -181,7 +206,10 @@
       "potassium": 256.0,
       "calcium": 15.0
     },
-    "tags": ["High protein", "Low carb"],
+    "tags": [
+      "High protein",
+      "Low carb"
+    ],
     "vegan": false,
     "vegetarian": false,
     "health_benefits": "Lean chicken is a concentrated source of protein for muscle maintenance.",
@@ -208,7 +236,10 @@
       "potassium": 369.0,
       "calcium": 19.0
     },
-    "tags": ["High fibre", "Vegan"],
+    "tags": [
+      "High fibre",
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Lentils combine plant protein, fibre and iron in one affordable staple.",
@@ -235,11 +266,17 @@
       "potassium": 141.0,
       "calcium": 110.0
     },
-    "tags": ["High protein", "Low carb", "Vegetarian"],
+    "tags": [
+      "High protein",
+      "Low carb",
+      "Vegetarian"
+    ],
     "vegan": false,
     "vegetarian": true,
     "health_benefits": "Strained yogurt supplies protein and calcium for muscles and bones.",
-    "allergens": ["dairy"],
+    "allergens": [
+      "dairy"
+    ],
     "image": "/assets/food-9.webp"
   },
   {
@@ -262,7 +299,9 @@
       "potassium": 475.0,
       "calcium": 38.0
     },
-    "tags": ["Vegan"],
+    "tags": [
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Sweet potato provides energy from carbohydrates and beta-carotene for normal vision.",
@@ -289,11 +328,17 @@
       "potassium": 237.0,
       "calcium": 683.0
     },
-    "tags": ["High protein", "Low carb", "Vegan"],
+    "tags": [
+      "High protein",
+      "Low carb",
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Calcium-set tofu offers plant protein and calcium for bone health.",
-    "allergens": ["soy"],
+    "allergens": [
+      "soy"
+    ],
     "image": "/assets/food-11.webp"
   },
   {
@@ -316,7 +361,9 @@
       "potassium": 316.0,
       "calcium": 47.0
     },
-    "tags": ["Vegan"],
+    "tags": [
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Broccoli brings vitamin C and fibre to a meal with relatively few calories.",
@@ -343,7 +390,9 @@
       "potassium": 181.0,
       "calcium": 40.0
     },
-    "tags": ["Vegan"],
+    "tags": [
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Oranges provide vitamin C, which helps the body absorb iron from plants.",
@@ -370,7 +419,10 @@
       "potassium": 291.0,
       "calcium": 49.0
     },
-    "tags": ["High fibre", "Vegan"],
+    "tags": [
+      "High fibre",
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Chickpeas supply fibre and protein that help meals feel satisfying.",
@@ -397,7 +449,9 @@
       "potassium": 86.0,
       "calcium": 3.0
     },
-    "tags": ["Vegan"],
+    "tags": [
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Brown rice provides carbohydrate for activity and retains its fibre-rich bran.",
@@ -424,11 +478,17 @@
       "potassium": 126.0,
       "calcium": 50.0
     },
-    "tags": ["High protein", "Low carb", "Vegetarian"],
+    "tags": [
+      "High protein",
+      "Low carb",
+      "Vegetarian"
+    ],
     "vegan": false,
     "vegetarian": true,
     "health_benefits": "Eggs provide complete protein and choline, a nutrient involved in brain function.",
-    "allergens": ["egg"],
+    "allergens": [
+      "egg"
+    ],
     "image": "/assets/food-16.webp"
   },
   {
@@ -451,7 +511,9 @@
       "potassium": 77.0,
       "calcium": 6.0
     },
-    "tags": ["Vegan"],
+    "tags": [
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Blueberries offer fibre and colourful plant compounds called anthocyanins.",
@@ -478,7 +540,11 @@
       "potassium": 809.0,
       "calcium": 46.0
     },
-    "tags": ["High protein", "High fibre", "Vegan"],
+    "tags": [
+      "High protein",
+      "High fibre",
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Pumpkin seeds supply iron, protein and magnesium in a compact serving.",
@@ -505,7 +571,9 @@
       "potassium": 211.0,
       "calcium": 7.0
     },
-    "tags": ["Vegan"],
+    "tags": [
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Red peppers are rich in vitamin C, which supports normal immune function.",
@@ -532,7 +600,9 @@
       "potassium": 172.0,
       "calcium": 17.0
     },
-    "tags": ["Vegan"],
+    "tags": [
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Quinoa adds whole-grain variety, plant protein and iron to meals.",
@@ -559,11 +629,16 @@
       "potassium": 132.0,
       "calcium": 113.0
     },
-    "tags": ["Low carb", "Vegetarian"],
+    "tags": [
+      "Low carb",
+      "Vegetarian"
+    ],
     "vegan": false,
     "vegetarian": true,
     "health_benefits": "Milk supplies calcium and protein to support bones and muscles.",
-    "allergens": ["dairy"],
+    "allergens": [
+      "dairy"
+    ],
     "image": "/assets/food-21.webp"
   },
   {
@@ -586,7 +661,9 @@
       "potassium": 153.0,
       "calcium": 16.0
     },
-    "tags": ["Vegan"],
+    "tags": [
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Strawberries provide vitamin C and fibre along with a naturally sweet flavour.",
@@ -613,11 +690,17 @@
       "potassium": 248.0,
       "calcium": 107.0
     },
-    "tags": ["High protein", "High fibre", "Vegan"],
+    "tags": [
+      "High protein",
+      "High fibre",
+      "Vegan"
+    ],
     "vegan": true,
     "vegetarian": true,
     "health_benefits": "Wholewheat bread provides carbohydrates and fibre for everyday energy.",
-    "allergens": ["gluten"],
+    "allergens": [
+      "gluten"
+    ],
     "image": "/assets/food-23.webp"
   },
   {
@@ -640,11 +723,861 @@
       "potassium": 259.0,
       "calcium": 70.0
     },
-    "tags": ["High protein", "Low carb"],
+    "tags": [
+      "High protein",
+      "Low carb"
+    ],
     "vegan": false,
     "vegetarian": false,
     "health_benefits": "Prawns supply lean protein and minerals in a quick-cooking food.",
-    "allergens": ["shellfish"],
+    "allergens": [
+      "shellfish"
+    ],
     "image": "/assets/food-24.webp"
+  },
+  {
+    "id": 25,
+    "name": "Turkey breast",
+    "category": "Poultry",
+    "serving": "100 g",
+    "preparation": "roasted, skinless",
+    "calories": 147,
+    "macros": {
+      "protein": 30.1,
+      "carbs": 0.0,
+      "fat": 2.1,
+      "fibre": 0.0,
+      "sugar": 0.0
+    },
+    "micronutrients": {
+      "iron": 0.71,
+      "vitaminC": 0.0,
+      "potassium": 249.0,
+      "calcium": 9.0
+    },
+    "tags": [
+      "High protein",
+      "Low carb"
+    ],
+    "vegan": false,
+    "vegetarian": false,
+    "health_benefits": "Slice roast turkey into a wrap for lean protein after lifting.",
+    "allergens": [],
+    "image": "/assets/food-25.webp",
+    "fdcId": 171496
+  },
+  {
+    "id": 26,
+    "name": "Lean ground beef",
+    "category": "Meat",
+    "serving": "100 g",
+    "preparation": "90% lean, pan-browned",
+    "calories": 230,
+    "macros": {
+      "protein": 28.4,
+      "carbs": 0.0,
+      "fat": 12.0,
+      "fibre": 0.0,
+      "sugar": 0.0
+    },
+    "micronutrients": {
+      "iron": 3.08,
+      "vitaminC": 0.0,
+      "potassium": 433.0,
+      "calcium": 16.0
+    },
+    "tags": [
+      "High protein",
+      "Low carb"
+    ],
+    "vegan": false,
+    "vegetarian": false,
+    "health_benefits": "Lean beef delivers protein and iron, which helps carry oxygen to working muscles.",
+    "allergens": [],
+    "image": "/assets/food-26.webp",
+    "fdcId": 171794
+  },
+  {
+    "id": 27,
+    "name": "Cod",
+    "category": "Fish",
+    "serving": "100 g",
+    "preparation": "Atlantic, baked",
+    "calories": 105,
+    "macros": {
+      "protein": 22.8,
+      "carbs": 0.0,
+      "fat": 0.9,
+      "fibre": 0.0,
+      "sugar": 0.0
+    },
+    "micronutrients": {
+      "iron": 0.49,
+      "vitaminC": 1.0,
+      "potassium": 244.0,
+      "calcium": 14.0
+    },
+    "tags": [
+      "High protein",
+      "Low carb"
+    ],
+    "vegan": false,
+    "vegetarian": false,
+    "health_benefits": "Cod packs lean protein into a light meal. Pair it with potatoes to add carbohydrate.",
+    "allergens": [
+      "fish"
+    ],
+    "image": "/assets/food-27.webp",
+    "fdcId": 171956
+  },
+  {
+    "id": 28,
+    "name": "Cottage cheese",
+    "category": "Dairy",
+    "serving": "100 g",
+    "preparation": "2% milk fat",
+    "calories": 81,
+    "macros": {
+      "protein": 10.4,
+      "carbs": 4.8,
+      "fat": 2.3,
+      "fibre": 0.0,
+      "sugar": 4.0
+    },
+    "micronutrients": {
+      "iron": 0.13,
+      "vitaminC": 0.0,
+      "potassium": 125.0,
+      "calcium": 111.0
+    },
+    "tags": [
+      "High protein",
+      "Low carb",
+      "Vegetarian"
+    ],
+    "vegan": false,
+    "vegetarian": true,
+    "health_benefits": "A spoonable source of protein and calcium for a snack between meals.",
+    "allergens": [
+      "dairy"
+    ],
+    "image": "/assets/food-28.webp",
+    "fdcId": 172182
+  },
+  {
+    "id": 29,
+    "name": "Edamame",
+    "category": "Legumes",
+    "serving": "100 g",
+    "preparation": "shelled, cooked",
+    "calories": 121,
+    "macros": {
+      "protein": 11.9,
+      "carbs": 8.9,
+      "fat": 5.2,
+      "fibre": 5.2,
+      "sugar": 2.2
+    },
+    "micronutrients": {
+      "iron": 2.27,
+      "vitaminC": 6.1,
+      "potassium": 436.0,
+      "calcium": 63.0
+    },
+    "tags": [
+      "High protein",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Edamame adds plant protein and fibre to grain bowls.",
+    "allergens": [
+      "soy"
+    ],
+    "image": "/assets/food-29.webp",
+    "fdcId": 168411
+  },
+  {
+    "id": 30,
+    "name": "Black beans",
+    "category": "Legumes",
+    "serving": "100 g",
+    "preparation": "boiled, unsalted",
+    "calories": 132,
+    "macros": {
+      "protein": 8.9,
+      "carbs": 23.7,
+      "fat": 0.5,
+      "fibre": 8.7,
+      "sugar": 0.3
+    },
+    "micronutrients": {
+      "iron": 2.1,
+      "vitaminC": 0.0,
+      "potassium": 355.0,
+      "calcium": 27.0
+    },
+    "tags": [
+      "High fibre",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Pair black beans with rice for a fibre-rich combination of carbohydrate and plant protein.",
+    "allergens": [],
+    "image": "/assets/food-30.webp",
+    "fdcId": 173735
+  },
+  {
+    "id": 31,
+    "name": "Green peas",
+    "category": "Vegetables",
+    "serving": "100 g",
+    "preparation": "boiled, drained",
+    "calories": 84,
+    "macros": {
+      "protein": 5.4,
+      "carbs": 15.6,
+      "fat": 0.2,
+      "fibre": 5.5,
+      "sugar": 5.9
+    },
+    "micronutrients": {
+      "iron": 1.54,
+      "vitaminC": 14.2,
+      "potassium": 271.0,
+      "calcium": 27.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Peas add fibre and a little extra protein to pasta or rice.",
+    "allergens": [],
+    "image": "/assets/food-31.webp",
+    "fdcId": 170420
+  },
+  {
+    "id": 32,
+    "name": "White rice",
+    "category": "Grains",
+    "serving": "100 g",
+    "preparation": "long-grain, cooked",
+    "calories": 130,
+    "macros": {
+      "protein": 2.7,
+      "carbs": 28.2,
+      "fat": 0.3,
+      "fibre": 0.4,
+      "sugar": 0.1
+    },
+    "micronutrients": {
+      "iron": 1.2,
+      "vitaminC": 0.0,
+      "potassium": 35.0,
+      "calcium": 10.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "White rice provides carbohydrate with little fibre for a simple pre-training meal.",
+    "allergens": [],
+    "image": "/assets/food-32.webp",
+    "fdcId": 168878
+  },
+  {
+    "id": 33,
+    "name": "Pasta",
+    "category": "Grains",
+    "serving": "100 g",
+    "preparation": "plain wheat, cooked",
+    "calories": 158,
+    "macros": {
+      "protein": 5.8,
+      "carbs": 30.9,
+      "fat": 0.9,
+      "fibre": 1.8,
+      "sugar": 0.6
+    },
+    "micronutrients": {
+      "iron": 0.5,
+      "vitaminC": 0.0,
+      "potassium": 44.0,
+      "calcium": 7.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Pasta supplies carbohydrate to replenish muscle glycogen after longer sessions.",
+    "allergens": [
+      "gluten"
+    ],
+    "image": "/assets/food-33.webp",
+    "fdcId": 168928
+  },
+  {
+    "id": 34,
+    "name": "Potato",
+    "category": "Vegetables",
+    "serving": "100 g",
+    "preparation": "baked with skin",
+    "calories": 93,
+    "macros": {
+      "protein": 2.5,
+      "carbs": 21.1,
+      "fat": 0.1,
+      "fibre": 2.2,
+      "sugar": 1.2
+    },
+    "micronutrients": {
+      "iron": 1.08,
+      "vitaminC": 9.6,
+      "potassium": 535.0,
+      "calcium": 15.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "A baked potato provides potassium and carbohydrate. Keep the skin for extra fibre.",
+    "allergens": [],
+    "image": "/assets/food-34.webp",
+    "fdcId": 170093
+  },
+  {
+    "id": 35,
+    "name": "Sweetcorn",
+    "category": "Vegetables",
+    "serving": "100 g",
+    "preparation": "boiled, unsalted",
+    "calories": 96,
+    "macros": {
+      "protein": 3.4,
+      "carbs": 21.0,
+      "fat": 1.5,
+      "fibre": 2.4,
+      "sugar": 4.5
+    },
+    "micronutrients": {
+      "iron": 0.45,
+      "vitaminC": 5.5,
+      "potassium": 218.0,
+      "calcium": 3.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Sweetcorn adds carbohydrate and fibre to a burrito bowl.",
+    "allergens": [],
+    "image": "/assets/food-35.webp",
+    "fdcId": 169999
+  },
+  {
+    "id": 36,
+    "name": "Raspberries",
+    "category": "Fruit",
+    "serving": "100 g",
+    "preparation": "raw",
+    "calories": 52,
+    "macros": {
+      "protein": 1.2,
+      "carbs": 11.9,
+      "fat": 0.7,
+      "fibre": 6.5,
+      "sugar": 4.4
+    },
+    "micronutrients": {
+      "iron": 0.69,
+      "vitaminC": 26.2,
+      "potassium": 151.0,
+      "calcium": 25.0
+    },
+    "tags": [
+      "High fibre",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Raspberries add fibre and vitamin C to a bowl of yogurt.",
+    "allergens": [],
+    "image": "/assets/food-36.webp",
+    "fdcId": 167755
+  },
+  {
+    "id": 37,
+    "name": "Watermelon",
+    "category": "Fruit",
+    "serving": "100 g",
+    "preparation": "raw",
+    "calories": 30,
+    "macros": {
+      "protein": 0.6,
+      "carbs": 7.5,
+      "fat": 0.1,
+      "fibre": 0.4,
+      "sugar": 6.2
+    },
+    "micronutrients": {
+      "iron": 0.24,
+      "vitaminC": 8.1,
+      "potassium": 112.0,
+      "calcium": 7.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Watermelon contributes fluid and carbohydrate to your post-training snack.",
+    "allergens": [],
+    "image": "/assets/food-37.webp",
+    "fdcId": 167765
+  },
+  {
+    "id": 38,
+    "name": "Kiwi",
+    "category": "Fruit",
+    "serving": "100 g",
+    "preparation": "green, raw",
+    "calories": 61,
+    "macros": {
+      "protein": 1.1,
+      "carbs": 14.7,
+      "fat": 0.5,
+      "fibre": 3.0,
+      "sugar": 9.0
+    },
+    "micronutrients": {
+      "iron": 0.31,
+      "vitaminC": 92.7,
+      "potassium": 312.0,
+      "calcium": 34.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Vitamin C in kiwi helps the body absorb iron from plant foods.",
+    "allergens": [],
+    "image": "/assets/food-38.webp",
+    "fdcId": 168153
+  },
+  {
+    "id": 39,
+    "name": "Medjool dates",
+    "category": "Fruit",
+    "serving": "100 g",
+    "preparation": "pitted",
+    "calories": 277,
+    "macros": {
+      "protein": 1.8,
+      "carbs": 75.0,
+      "fat": 0.1,
+      "fibre": 6.7,
+      "sugar": 66.5
+    },
+    "micronutrients": {
+      "iron": 0.9,
+      "vitaminC": 0.0,
+      "potassium": 696.0,
+      "calcium": 64.0
+    },
+    "tags": [
+      "High fibre",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Dates provide concentrated carbohydrate in a portable snack for longer sessions.",
+    "allergens": [],
+    "image": "/assets/food-39.webp",
+    "fdcId": 168191
+  },
+  {
+    "id": 40,
+    "name": "Pineapple",
+    "category": "Fruit",
+    "serving": "100 g",
+    "preparation": "raw",
+    "calories": 50,
+    "macros": {
+      "protein": 0.5,
+      "carbs": 13.1,
+      "fat": 0.1,
+      "fibre": 1.4,
+      "sugar": 9.8
+    },
+    "micronutrients": {
+      "iron": 0.29,
+      "vitaminC": 47.8,
+      "potassium": 109.0,
+      "calcium": 13.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Pineapple pairs well with cottage cheese for a sweet snack with vitamin C and protein.",
+    "allergens": [],
+    "image": "/assets/food-40.webp",
+    "fdcId": 169124
+  },
+  {
+    "id": 41,
+    "name": "Mango",
+    "category": "Fruit",
+    "serving": "100 g",
+    "preparation": "raw",
+    "calories": 60,
+    "macros": {
+      "protein": 0.8,
+      "carbs": 15.0,
+      "fat": 0.4,
+      "fibre": 1.6,
+      "sugar": 13.7
+    },
+    "micronutrients": {
+      "iron": 0.16,
+      "vitaminC": 36.4,
+      "potassium": 168.0,
+      "calcium": 11.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Mango adds carbohydrate and vitamin C to a smoothie or yogurt bowl.",
+    "allergens": [],
+    "image": "/assets/food-41.webp",
+    "fdcId": 169910
+  },
+  {
+    "id": 42,
+    "name": "Cucumber",
+    "category": "Vegetables",
+    "serving": "100 g",
+    "preparation": "raw, with peel",
+    "calories": 15,
+    "macros": {
+      "protein": 0.7,
+      "carbs": 3.6,
+      "fat": 0.1,
+      "fibre": 0.5,
+      "sugar": 1.7
+    },
+    "micronutrients": {
+      "iron": 0.28,
+      "vitaminC": 2.8,
+      "potassium": 147.0,
+      "calcium": 16.0
+    },
+    "tags": [
+      "Low carb",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Its high water content adds crunch and volume to salads.",
+    "allergens": [],
+    "image": "/assets/food-42.webp",
+    "fdcId": 168409
+  },
+  {
+    "id": 43,
+    "name": "Mushrooms",
+    "category": "Vegetables",
+    "serving": "100 g",
+    "preparation": "white, raw",
+    "calories": 22,
+    "macros": {
+      "protein": 3.1,
+      "carbs": 3.3,
+      "fat": 0.3,
+      "fibre": 1.0,
+      "sugar": 2.0
+    },
+    "micronutrients": {
+      "iron": 0.5,
+      "vitaminC": 2.1,
+      "potassium": 318.0,
+      "calcium": 3.0
+    },
+    "tags": [
+      "Low carb",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Mushrooms add savoury flavour and B vitamins to an omelette.",
+    "allergens": [],
+    "image": "/assets/food-43.webp",
+    "fdcId": 169251
+  },
+  {
+    "id": 44,
+    "name": "Carrot",
+    "category": "Vegetables",
+    "serving": "100 g",
+    "preparation": "raw",
+    "calories": 41,
+    "macros": {
+      "protein": 0.9,
+      "carbs": 9.6,
+      "fat": 0.2,
+      "fibre": 2.8,
+      "sugar": 4.7
+    },
+    "micronutrients": {
+      "iron": 0.3,
+      "vitaminC": 5.9,
+      "potassium": 320.0,
+      "calcium": 33.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Carrots supply beta-carotene, which your body converts to vitamin A.",
+    "allergens": [],
+    "image": "/assets/food-44.webp",
+    "fdcId": 170393
+  },
+  {
+    "id": 45,
+    "name": "Tomato",
+    "category": "Vegetables",
+    "serving": "100 g",
+    "preparation": "raw",
+    "calories": 18,
+    "macros": {
+      "protein": 0.9,
+      "carbs": 3.9,
+      "fat": 0.2,
+      "fibre": 1.2,
+      "sugar": 2.6
+    },
+    "micronutrients": {
+      "iron": 0.27,
+      "vitaminC": 13.7,
+      "potassium": 237.0,
+      "calcium": 10.0
+    },
+    "tags": [
+      "Low carb",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Tomatoes add potassium and vitamin C to sandwiches and grain bowls.",
+    "allergens": [],
+    "image": "/assets/food-45.webp",
+    "fdcId": 170457
+  },
+  {
+    "id": 46,
+    "name": "Cashews",
+    "category": "Nuts & seeds",
+    "serving": "100 g",
+    "preparation": "raw",
+    "calories": 553,
+    "macros": {
+      "protein": 18.2,
+      "carbs": 30.2,
+      "fat": 43.9,
+      "fibre": 3.3,
+      "sugar": 5.9
+    },
+    "micronutrients": {
+      "iron": 6.68,
+      "vitaminC": 0.5,
+      "potassium": 660.0,
+      "calcium": 37.0
+    },
+    "tags": [
+      "High protein",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Cashews add energy, unsaturated fats and magnesium to snacks.",
+    "allergens": [
+      "nuts"
+    ],
+    "image": "/assets/food-46.webp",
+    "fdcId": 170162
+  },
+  {
+    "id": 47,
+    "name": "Walnuts",
+    "category": "Nuts & seeds",
+    "serving": "100 g",
+    "preparation": "raw, English",
+    "calories": 654,
+    "macros": {
+      "protein": 15.2,
+      "carbs": 13.7,
+      "fat": 65.2,
+      "fibre": 6.7,
+      "sugar": 2.6
+    },
+    "micronutrients": {
+      "iron": 2.91,
+      "vitaminC": 1.3,
+      "potassium": 441.0,
+      "calcium": 98.0
+    },
+    "tags": [
+      "High protein",
+      "High fibre",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Walnuts provide the plant omega-3 fat ALA and concentrated energy.",
+    "allergens": [
+      "nuts"
+    ],
+    "image": "/assets/food-47.webp",
+    "fdcId": 170187
+  },
+  {
+    "id": 48,
+    "name": "Peanut butter",
+    "category": "Nuts & seeds",
+    "serving": "100 g",
+    "preparation": "smooth, unsalted",
+    "calories": 598,
+    "macros": {
+      "protein": 22.2,
+      "carbs": 22.3,
+      "fat": 51.4,
+      "fibre": 5.0,
+      "sugar": 10.5
+    },
+    "micronutrients": {
+      "iron": 1.74,
+      "vitaminC": 0.0,
+      "potassium": 558.0,
+      "calcium": 49.0
+    },
+    "tags": [
+      "High protein",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "Stir a measured spoonful into oats for extra calories and unsaturated fats.",
+    "allergens": [
+      "nuts"
+    ],
+    "image": "/assets/food-48.webp",
+    "fdcId": 172470
+  },
+  {
+    "id": 49,
+    "name": "Sunflower seeds",
+    "category": "Nuts & seeds",
+    "serving": "100 g",
+    "preparation": "dried kernels",
+    "calories": 584,
+    "macros": {
+      "protein": 20.8,
+      "carbs": 20.0,
+      "fat": 51.5,
+      "fibre": 8.6,
+      "sugar": 2.6
+    },
+    "micronutrients": {
+      "iron": 5.25,
+      "vitaminC": 1.4,
+      "potassium": 645.0,
+      "calcium": 78.0
+    },
+    "tags": [
+      "High protein",
+      "High fibre",
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "These kernels provide vitamin E and unsaturated fats in a small portion.",
+    "allergens": [],
+    "image": "/assets/food-49.webp",
+    "fdcId": 170562
+  },
+  {
+    "id": 50,
+    "name": "Tuna",
+    "category": "Fish",
+    "serving": "100 g",
+    "preparation": "light, canned in water, drained, no added salt",
+    "calories": 116,
+    "macros": {
+      "protein": 25.5,
+      "carbs": 0.0,
+      "fat": 0.8,
+      "fibre": 0.0,
+      "sugar": 0.0
+    },
+    "micronutrients": {
+      "iron": 1.53,
+      "vitaminC": 0.0,
+      "potassium": 237.0,
+      "calcium": 11.0
+    },
+    "tags": [
+      "High protein",
+      "Low carb"
+    ],
+    "vegan": false,
+    "vegetarian": false,
+    "health_benefits": "Tuna offers a convenient source of protein for a quick sandwich or rice bowl.",
+    "allergens": [
+      "fish"
+    ],
+    "image": "/assets/food-50.webp",
+    "fdcId": 171986
+  },
+  {
+    "id": 51,
+    "name": "Apple",
+    "category": "Fruit",
+    "serving": "100 g",
+    "preparation": "raw, with skin",
+    "calories": 52,
+    "macros": {
+      "protein": 0.3,
+      "carbs": 13.8,
+      "fat": 0.2,
+      "fibre": 2.4,
+      "sugar": 10.4
+    },
+    "micronutrients": {
+      "iron": 0.12,
+      "vitaminC": 4.6,
+      "potassium": 107.0,
+      "calcium": 6.0
+    },
+    "tags": [
+      "Vegan"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "health_benefits": "An apple with its skin provides fibre and portable carbohydrate.",
+    "allergens": [],
+    "image": "/assets/food-51.webp",
+    "fdcId": 171688
   }
 ]
