@@ -1287,3 +1287,73 @@ dialog::backdrop {background:#061d1890;backdrop-filter:blur(5px)}
   @keyframes ring-in {from {--pct:0%}}
 }
 @property --pct {syntax:"<percentage>";inherits:false;initial-value:0%}
+
+/* Training edition */
+:root {
+  --bg:#f5f6f1; --ink:#18221c; --primary:#234a35; --pale:#def2bd;
+  --text:#47564d; --orange:#ae3c15; --glow:#cdddbb;
+  --volt:#cefa65; --border:#dbe1d8;
+}
+:root[data-theme="dark"] {
+  --bg:#101411; --surface:#1a201c; --ink:#f4f7ef; --text:#bbc8c0;
+  --primary:#cefa65; --on-primary:#172211; --border:#354138;
+  --pale:#30462c; --glow:#253a26; --orange:#ffad69;
+}
+.brand>span>span {color:var(--primary)}
+.brand {letter-spacing:-1.4px;font-style:italic}
+.hero {
+  position:relative;isolation:isolate;grid-template-columns: 46% 54%;
+  background:#101713;color:#f8faf5;border-radius:22px;
+}
+.hero-art {
+  position:absolute;inset:0 0 0 35%;z-index:-1;
+  background:#101713 url("assets/training.webp") center 52% / cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 33%);
+}
+.hero-text {padding:clamp(30px,3.7vw,56px)}
+.hero-label {padding:0;color:var(--volt);background:none;border:0;letter-spacing:2px}
+.hero h1,.hero h1 em {
+  font-family:"Arial",sans-serif;font-weight:900;letter-spacing:-.067em;
+  font-size:clamp(48px,5.6vw,85px);line-height:.94;text-transform:uppercase;
+}
+.hero h1 em {color:var(--volt);font-style:italic}
+.hero-text p {color:#d7ded7;max-width:380px}
+.hero .primary {color:#172211;background:var(--volt)}
+.hero .outline {background:#ffffff0b;color:#fff;border-color:#ffffff50}
+.hero .btn,.meal-preview .btn {border-radius:10px}
+.training-goals {
+  display:flex;align-items:center;justify-content:space-evenly;gap:8px;
+  padding:12px 0;flex-wrap:wrap;border-bottom:1px solid var(--border);
+}
+.training-goals a {font-size:.87rem;font-weight:650;padding:8px 10px;border-radius:8px}
+.training-goals a:hover,.training-goals a:focus-visible {background:var(--pale)}
+.training-goals svg {margin-left:5px;color:var(--primary)}
+.tool {background:var(--surface);border-color:var(--border);border-radius:16px}
+.tool:hover {border-color:var(--primary)}
+.tool-icon {border-radius:11px}
+.mint .tool-icon {background:var(--volt);color:#19351f}
+.lilac .tool-icon {background:#344c40}
+.yellow .tool-icon {background:#40679c}
+#training-meals .chip[aria-pressed=true] {background:var(--primary);color:var(--on-primary)}
+.meal-preview {display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--border)}
+.meal-preview h3 {margin:0}
+.meal-preview p {margin:6px 0 0;font-size:.875rem}
+.meal-preview a:hover {text-decoration:underline}
+.meal-preview dl {display:flex;gap:clamp(12px,2vw,30px);margin:0;flex-wrap:wrap}
+.meal-preview dt {font-size:.75rem;text-transform:capitalize;color:var(--text)}
+.meal-preview dd {margin:0;font-size:1.14rem;font-weight:700;font-variant-numeric:tabular-nums}
+.density {display:flex;align-items:center;gap:8px;margin-bottom:12px}
+@media(max-width:900px){
+  .hero {grid-template-columns:55% 45%}
+  .hero-art {inset-inline-start:39%;background-position:55% center}
+  .training-goals {gap:3px}
+  .training-goals a {padding:7px;font-size:13px}
+}
+@media(max-width:650px){
+  .hero {display:block}
+  .hero-text {padding:26px 22px 12px}
+  .hero h1,.hero h1 em {font-size:clamp(39px,11vw,61px)}
+  .hero-art {position:relative;inset:auto;min-height:215px;mask-image:linear-gradient(transparent,#000 24%)}
+  .training-goals {justify-content:flex-start}
+  .meal-preview dl {display:grid;grid-template-columns:1fr 1fr;width:100%}
+}

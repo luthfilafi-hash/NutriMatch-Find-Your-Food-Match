@@ -13,6 +13,7 @@ import {
 } from "./common.js";
 import {
   home,
+  initHome,
   explorer,
   initExplorer,
   recommendations,
@@ -34,7 +35,7 @@ const currentPath = () => "/" + location.pathname.slice(base.pathname.length).re
 let path = currentPath();
 // Each route pairs its renderer with an optional interaction initializer.
 const routes = {
-  "/": ["Home", home],
+  "/": ["Home", home, initHome],
   "/explore": ["Food Explorer", explorer, initExplorer],
   "/food": [food(param("i"))?.name || "Food details", detail],
   "/recommendations": ["Recommendations", recommendations],
@@ -165,7 +166,7 @@ function renderPage() {
   main.innerHTML = route[1]();
   route[2]?.();
   document.title =
-    (path === "/" ? "Find your food match" : route[0]) + " | NutriMatch";
+    (path === "/" ? "Strength nutrition & training meals" : route[0]) + " | NutriMatch";
   document.querySelector("meta[name=description]").content =
     main.querySelector("p")?.textContent || route[0];
   ui?.render(path);

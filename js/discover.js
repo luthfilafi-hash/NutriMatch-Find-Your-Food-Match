@@ -5,6 +5,8 @@ import {
   icon,
   param,
   read,
+  save,
+  notify,
   note,
   esc,
   options,
@@ -17,35 +19,48 @@ import {
   nutrients,
 } from "./common.js";
 const tools = [
-  [
-    "explore",
-    "compass",
-    "Food Explorer",
-    "Look up foods and their nutrients.",
-    "mint",
-  ],
-  [
-    "recommendations",
-    "sprout",
-    "Recommendations",
-    "Discover foods for your goals.",
-    "peach",
-  ],
-  [
-    "compare",
-    "scale",
-    "Compare Foods",
-    "Compare nutrients side by side.",
-    "lilac",
-  ],
-  [
-    "calculator",
-    "calculator",
-    "Macro Calculator",
-    "Estimate your daily nutrition targets.",
-    "yellow",
-  ],
+  ["explore?sort=protein", "dumbbell", "Protein finder", "Rank foods by protein per 100 kcal.", "mint"],
+  ["calculator", "calculator", "Macro calculator", "Set daily targets for a cut, bulk or maintenance.", "peach"],
+  ["meal-plan", "notebook-pen", "Meal planner", "Check your meals against your targets.", "lilac"],
+  ["compare", "scale", "Compare foods", "Compare calories and macros side by side.", "yellow"],
 ];
+
+// Gram amounts refer to the preparation on each food profile.
+const meals = [
+  {stage:"Pre-workout", title:"Banana oat bowl", ingredients:[[4,40],[3,100],[9,100]]},
+  {stage:"Post-workout", title:"Chicken & rice bowl", ingredients:[[7,120],[15,160],[12,80]]},
+  {stage:"Plant-based", title:"Tofu quinoa bowl", ingredients:[[11,150],[20,130],[19,80]]},
+];
+function mealView(meal) {
+  const total = key => Math.round(meal.ingredients.reduce((sum,[id,grams]) => {
+    const item = food(id);
+    return sum + (item.macros[key] ?? item[key]) * grams / 100;
+  },0));
+  return `<div><h3>${meal.title}</h3><p>${meal.ingredients.map(([id,g]) =>
+    `<a href="./food?i=${id}">${g} g ${food(id).name}</a>`).join(" · ")}</p></div>
+    <dl>${["calories","protein","carbs","fat"].map(key =>
+    `<div><dt>${key}</dt><dd>${total(key)}${key==="calories"?" kcal":" g"}</dd></div>`).join("")}</dl>
+    <button class="btn primary" id="add-bowl">${icon("plus",16)} Add to plan</button>`;
+}
+export function initHome() {
+  const section = document.querySelector("#training-meals");
+  let selected = 1;
+  section.onclick = event => {
+    const tab = event.target.closest("[data-meal]");
+    if (tab) {
+      selected = Number(tab.dataset.meal);
+      section.querySelectorAll("[data-meal]").forEach(button =>
+        button.setAttribute("aria-pressed", button === tab));
+      section.querySelector(".meal-preview").innerHTML = mealView(meals[selected]);
+    }
+    if (event.target.closest("#add-bowl")) {
+      const entries = meals[selected].ingredients.map(([id,grams]) => ({id,grams}));
+      save("plan", [...read("plan",[]), ...entries]);
+      notify("Meal added to your plan");
+      event.target.closest("#add-bowl").outerHTML = link("/meal-plan","View plan");
+    }
+  };
+}
 export function home() {
   // Use the local calendar day so both homepage features rotate at midnight.
   const day = Math.floor(
@@ -57,14 +72,18 @@ export function home() {
     "Oats contain beta-glucan, a soluble fibre that helps support healthy cholesterol levels.",
     "The orange colour in sweet potatoes comes from beta-carotene, which your body can turn into vitamin A.",
   ];
-  return `<section class="hero"><div class="hero-text"><span class="eyebrow hero-label">${icon("sprout", 15)} YOUR NUTRITION COMPANION</span><h1>Find your<br><em>food match.</em></h1><p>Explore everyday foods, uncover their nutrients, and discover what works for you.</p><div class="actions">${link("/explore", "Explore foods", "primary", "arrow-right")}${link("/quiz", icon("sparkles", 17) + " Take the quiz", "outline", null)}</div></div><div class="hero-art">
-   <a class="hero-profile" href="./food?i=1" aria-label="Explore avocado nutrition">
-     <span class="profile-leaf">${icon("leaf",22)}</span>
-     <span><strong>Avocado</strong><small>${food(1).calories} kcal · ${food(1).macros.fibre} g fibre per 100 g</small></span>
-     ${icon("arrow-up-right",18)}
-   </a>
- </div></section>
- <section class="section"><div class="section-head"><div><div class="eyebrow"><i></i> EXPLORE NUTRIMATCH</div><h2>Your nutrition toolkit</h2></div><button class="quick-search" aria-label="Search foods" type="button" data-search>${icon("search",18)} Search foods <kbd>/</kbd></button></div><div class="tool-grid">${tools.map(([url, ic, title, copy, color]) => `<a class="tool ${color}" href="./${url}"><div class="tool-top"><span class="tool-icon">${icon(ic, 26)}</span>${icon("arrow-up-right", 18)}</div><h3>${title}</h3><p>${copy}</p></a>`).join("")}</div></section>
+  return `<section class="hero"><div class="hero-text"><span class="eyebrow hero-label">${icon("dumbbell",19)} STRENGTH NUTRITION</span>
+  <h1>Fuel your<br><em>next lift.</em></h1>
+  <p>Plan your macros, find protein-rich foods and build meals around your training.</p>
+  <div class="actions">${link("/calculator","Set my macros")}${link("/quiz","Take the quiz","outline","sparkles")}</div></div>
+  <div class="hero-art" role="img" aria-label="Chicken, rice and broccoli bowl with gym equipment"></div></section>
+  <nav class="training-goals" aria-label="Training goals">${groups[0].goals.map(goal=>
+    `<a href="./recommendations?goal=${encodeURIComponent(goal.name)}">${goal.name} ${icon("arrow-up-right",15)}</a>`).join("")}</nav>
+  <section class="section"><div class="section-head"><div><div class="eyebrow"><i></i> TRAINING TOOLS</div><h2>Your gym toolkit</h2></div><button class="quick-search" aria-label="Search foods" type="button" data-search>${icon("search",18)} Search foods <kbd>/</kbd></button></div><div class="tool-grid">${tools.map(([url, ic, title, copy, color]) => `<a class="tool ${color}" href="./${url}"><div class="tool-top"><span class="tool-icon">${icon(ic, 26)}</span>${icon("arrow-up-right", 18)}</div><h3>${title}</h3><p>${copy}</p></a>`).join("")}</div></section>
+ <section class="section panel" id="training-meals">
+ <div class="section-head"><h2>Training meals</h2><div class="chips">${meals.map((meal,i)=>
+ `<button class="chip" data-meal="${i}" aria-pressed="${i===1}">${meal.stage}</button>`).join("")}</div></div>
+ <div class="meal-preview" aria-live="polite">${mealView(meals[1])}</div></section>
  <section class="section" id="featured-foods" aria-label="Featured foods"></section>
  <section class="section daily"><div class="daily-feature"><div><div class="eyebrow">${icon("calendar-days", 15)} FOOD OF THE DAY</div><h2>${f.name}</h2><p>${f.health_benefits}</p><a class="textlink" href="./food?i=${f.id}">Explore food ${icon("arrow-right", 15)}</a></div><div class="day-thumb">${thumbnail(f)}</div></div><div class="fact"><span class="eyebrow">${icon("lightbulb", 17)} DID YOU KNOW?</span><h2>A bite of knowledge</h2><p>${facts[day % facts.length]}</p></div></section>`;
 }
@@ -74,7 +93,7 @@ export function explorer() {
       "Food Explorer",
       "Search the encyclopedia and filter foods by what matters to you.",
     ) +
-    `<div class="searchbox">${icon("search")}<input id="query" type="search" placeholder="Search foods by name" aria-label="Search foods by name"></div><div class="explorer-layout"><aside class="panel filters"><h3>${icon("sliders-horizontal")} Filters</h3><label>Food group<select id="group">${options(["All groups", ...new Set(foods.map((f) => f.category))])}</select></label><label>Calories per 100 g<select id="kcal">${options(["Any range", "Under 100 kcal", "100–199 kcal", "200 kcal and above"])}</select></label><fieldset><legend>Diet and nutrients</legend>${["High protein", "Low carb", "High fibre", "Vegan", "Vegetarian"].map(check).join("")}</fieldset><fieldset><legend>Exclude allergens</legend>${["nuts", "dairy", "gluten", "shellfish", "fish", "soy", "egg"].map(check).join("")}</fieldset><button class="textlink" id="reset">Clear filters</button></aside><div><p id="count" aria-live="polite"></p><div id="results"></div></div></div>`
+    `<label class="density"><input id="density" type="checkbox" ${param("sort")==="protein"?"checked":""}> Rank by protein per 100 kcal</label><div class="searchbox">${icon("search")}<input id="query" type="search" placeholder="Search foods by name" aria-label="Search foods by name"></div><div class="explorer-layout"><aside class="panel filters"><h3>${icon("sliders-horizontal")} Filters</h3><label>Food group<select id="group">${options(["All groups", ...new Set(foods.map((f) => f.category))])}</select></label><label>Calories per 100 g<select id="kcal">${options(["Any range", "Under 100 kcal", "100–199 kcal", "200 kcal and above"])}</select></label><fieldset><legend>Diet and nutrients</legend>${["High protein", "Low carb", "High fibre", "Vegan", "Vegetarian"].map(check).join("")}</fieldset><fieldset><legend>Exclude allergens</legend>${["nuts", "dairy", "gluten", "shellfish", "fish", "soy", "egg"].map(check).join("")}</fieldset><button class="textlink" id="reset">Clear filters</button></aside><div><p id="count" aria-live="polite"></p><div id="results"></div></div></div>`
   );
 }
 function check(name) {
@@ -106,11 +125,18 @@ export function initExplorer() {
               : f.tags.includes(v),
         ),
     );
+    const density = f => f.macros.protein * 100 / f.calories;
+    const ranked = document.querySelector("#density").checked;
+    if (ranked) list.sort((a,b) => density(b) - density(a));
     document.querySelector("#count").textContent = list.length + " foods";
     document.querySelector("#results").innerHTML = cards(list);
+    if (ranked) document.querySelectorAll("#results .food-copy p").forEach((p,i) => {
+      p.textContent = density(list[i]).toFixed(1) + " g protein / 100 kcal";
+    });
   };
   document.querySelector("#main").oninput = update;
   document.querySelector("#reset").onclick = () => {
+    document.querySelector("#density").checked = false;
     document
       .querySelectorAll(".filters input")
       .forEach((e) => (e.checked = false));
