@@ -24,9 +24,9 @@ export function compare() {
   return (
     heading(
       "Compare foods",
-      "Compare two or three foods using the same 100 g serving.",
+      "Compare two or three 100 g portions and see how much protein each delivers per calorie.",
     ) +
-    `<div class="panel"><div class="compare-select">${[1, 2, 0].map((id, i) => field("Food " + (i + 1), foodSelect("compare" + i, id, i === 2 ? "Optional third food" : "Choose a food"))).join("")}</div><div id="comparison" aria-live="polite"></div></div>`
+    `<div class="panel"><div class="compare-select">${[7, 2, 0].map((id, i) => field("Food " + (i + 1), foodSelect("compare" + i, id, i === 2 ? "Optional third food" : "Choose a food"))).join("")}</div><div id="comparison" aria-live="polite"></div></div>`
   );
 }
 export function initCompare() {
@@ -45,6 +45,7 @@ export function initCompare() {
       `<div class="table-scroll"><table><thead><tr><th>Nutrient</th>${list.map((f) => `<th>${f.name}</th>`).join("")}</tr></thead><tbody>${[
         "calories",
         "protein",
+        "Protein per 100 kcal",
         "carbs",
         "fat",
         "fibre",
@@ -56,7 +57,7 @@ export function initCompare() {
       ]
         .map((key) => {
           const values = list.map(
-              (f) => f[key] ?? f.macros[key] ?? f.micronutrients[key],
+              (f) => key === "Protein per 100 kcal" ? Math.round(f.macros.protein * 1000 / f.calories) / 10 : f[key] ?? f.macros[key] ?? f.micronutrients[key],
             ),
             unit =
               key === "calories"
@@ -64,7 +65,7 @@ export function initCompare() {
                 : key in list[0].micronutrients
                   ? "mg"
                   : "g";
-          return `<tr><th>${nutrients[key] || key}</th>${values.map((v, i) => `<td>${v} ${unit}<div class="rail"><i style="width:${(100 * v) / (Math.max(...values) || 1)}%;background:${["#477650", "#db8752", "#997aae"][i]}"></i></div></td>`).join("")}</tr>`;
+          return `<tr><th>${nutrients[key] || key}</th>${values.map((v, i) => `<td>${v} ${unit}<div class="rail"><i style="width:${(100 * v) / (Math.max(...values) || 1)}%;background:${["#fb622f","#27a991","#9384ea"][i]}"></i></div></td>`).join("")}</tr>`;
         })
         .join("")}</tbody></table></div>`;
   }
@@ -107,10 +108,10 @@ export function calculator() {
     `<input required type="number" id="${id}" min="${min}" max="${max}" value="${v}" step="${id === "age" ? 1 : 0.1}">`;
   return (
     heading(
-      "Calorie and macro calculator",
-      "Estimate daily targets for adults using the Mifflin–St Jeor equation.",
+      "Macro calculator",
+      "Set a daily calorie and macro target for maintenance, a cut or a lean bulk.",
     ) +
-    `<div class="two-col"><form class="panel" id="calc"><h2>Your details</h2><div class="form-grid">${field("Age (years)", inp("age", 18, 100, 30))}${field("Sex used in equation", sel("sex", ["Female", "Male"]))}${field("Weight (kg)", inp("weight", 35, 300, 70))}${field("Height (cm)", inp("height", 120, 230, 170))}${field("Activity level", sel("activity", activities, activities[1]))}${field("Goal", sel("target", ["Maintain weight", "Gradual weight loss", "Gradual weight gain"]))}</div><button class="btn primary">Calculate targets ${icon("arrow-right", 16)}</button></form><section id="calc-result" class="panel" aria-live="polite"></section></div>${note}<p class="fine">Adult estimates exclude pregnancy and breastfeeding. Energy needs vary. Macro estimates use 25% protein, 45% carbohydrates and 30% fat.</p>`
+    `<div class="two-col"><form class="panel" id="calc"><h2>Training profile</h2><div class="form-grid">${field("Age (years)", inp("age", 18, 100, 30))}${field("Sex used in equation", sel("sex", ["Female", "Male"]))}${field("Weight (kg)", inp("weight", 35, 300, 70))}${field("Height (cm)", inp("height", 120, 230, 170))}${field("Activity level", sel("activity", activities, activities[1]))}${field("Goal", sel("target", ["Maintenance", "Cut (−250 kcal)", "Lean bulk (+250 kcal)"]))}</div><button class="btn primary">Calculate targets ${icon("arrow-right", 16)}</button></form><section id="calc-result" class="panel" aria-live="polite"></section></div>${note}<p class="fine">Adult estimates exclude pregnancy and breastfeeding. Energy needs vary. Macro estimates use 25% protein, 45% carbohydrates and 30% fat.</p>`
   );
 }
 function targetView(t) {
@@ -150,7 +151,7 @@ export function planner() {
     .sort().reverse();
   return (
     heading(
-      "Meal plan builder",
+      "Meal planner",
       "Build a day of meals and track the total against your daily targets.",
     ) +
     `<div class="two-col"><section class="panel"><h2>Your foods</h2><form id="addmeal"><div class="form-grid">${field("Food", foodSelect("mealfood", 1))}${field("Amount (grams)", '<input type="number" min="1" max="2000" step="1" required id="grams" value="100">')}</div><button class="btn primary">${icon("plus", 16)} Add food</button></form><div id="meal-list"></div>${dates.length ? `<details class="previous"><summary>Previous plans</summary><label>Choose a date<select id="past-date">${options(dates)}</select></label><div id="past-foods"></div><button id="reuse" class="btn outline">Add these foods to today</button></details>` : ""}</section><section class="panel" id="totals"></section></div>`
@@ -227,7 +228,7 @@ export function initPlanner() {
 export function quiz() {
   return (
     heading(
-      "What should I eat?",
+      "Find your training foods",
       "Answer four quick questions to find foods that fit your routine.",
     ) + '<section id="quizbox" class="panel quiz"></section>'
   );

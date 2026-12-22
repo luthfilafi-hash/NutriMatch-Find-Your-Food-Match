@@ -14,6 +14,7 @@ import {
 import {
   home,
   initHome,
+  initPortion,
   explorer,
   initExplorer,
   recommendations,
@@ -37,7 +38,7 @@ let path = currentPath();
 const routes = {
   "/": ["Home", home, initHome],
   "/explore": ["Food Explorer", explorer, initExplorer],
-  "/food": [food(param("i"))?.name || "Food details", detail],
+  "/food": [food(param("i"))?.name || "Food details", detail, initPortion],
   "/recommendations": ["Recommendations", recommendations],
   "/compare": ["Compare foods", compare, initCompare],
   "/calculator": ["Macro calculator", calculator, initCalc],
@@ -62,7 +63,7 @@ const routes = {
     () =>
       heading(
         "About NutriMatch",
-        "A nutrition encyclopedia for curious eaters.",
+        "A daily nutrition planner for lifters, from first session to competition prep.",
       ) +
       `<section class="panel article"><h2>Get to know your food</h2><p>NutriMatch brings food profiles, side-by-side comparisons and goal-based suggestions together. Each profile uses a 100 g reference serving to make comparisons consistent.</p><h2>Make it personal</h2><p>Take the food quiz, estimate daily targets or build a meal plan using your own gram amounts. Your favourites, targets and meal plan stay in this browser’s local storage.</p>${link("/quiz", "Find my foods")}</section>`,
   ],
@@ -88,9 +89,10 @@ const menu = [
 document.querySelector(".skip").onclick = event => { event.preventDefault(); document.querySelector("#main").focus(); };
 document.querySelector("#header").innerHTML =
   `<div class="nav-inner">${logo}<nav aria-label="Main navigation" id="nav"><div id="primary-links">${[
-    ["/", "Home"],
+    ["/", "Dashboard"],
     ["/explore", "Food Explorer"],
-    ["/recommendations", "Recommendations"],
+    ["/meal-plan", "Meal plan"],
+    ["/recommendations", "Fuel by goal"],
   ]
     .map(
       ([u, l]) =>
@@ -129,7 +131,7 @@ document.querySelector("#hamburger").onclick = (e) => {
 };
 function theme(value) {
   document.documentElement.dataset.theme = value;
-  document.querySelector('meta[name="theme-color"]').content = value === "dark" ? "#081914" : "#f8faf4";
+  document.querySelector('meta[name="theme-color"]').content = value === "dark" ? "#0b0b0c" : "#f6f5f2";
   document.querySelector("#theme").innerHTML = icon(
     value === "dark" ? "moon" : "sun",
     19,
@@ -141,7 +143,7 @@ function theme(value) {
       "Switch to " + (value === "dark" ? "light" : "dark") + " mode",
     );
 }
-theme(read("theme", "light"));
+theme(read("theme", "dark"));
 document.querySelector("#theme").onclick = () => {
   let v = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   theme(v);
@@ -154,6 +156,7 @@ function renderPage() {
   ui?.unmountPage();
   main.oninput = null;
   path = currentPath();
+  main.dataset.page = path.slice(1) || "home";
   close();
   toggle.classList.toggle("active", menu.some(([url]) => url === path));
   document.querySelector("#nav").classList.remove("open");
@@ -188,11 +191,12 @@ main.addEventListener("click", (e) => {
   }
   const add = e.target.closest("[data-add]");
   if (add) {
+    const grams = document.querySelector("#portion-size").valueAsNumber;
     save("plan", [
       ...read("plan", []),
-      { id: Number(add.dataset.add), grams: 100 },
+      { id: Number(add.dataset.add), grams },
     ]);
-    notify("Added 100 g to your meal plan");
+    notify(`Added ${grams} g to your meal plan`);
   }
 });
 

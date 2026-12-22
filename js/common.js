@@ -60,7 +60,9 @@ export const bookmark = (f) =>
 export const enlarge = (f) => f.image ?
   `<button type="button" class="round enlarge" data-photo="${f.id}" aria-haspopup="dialog" title="Enlarge photo" aria-label="Enlarge photo of ${esc(f.name)}">${icon("expand",17)}</button>` : "";
 export const card = (f) =>
-  `<article class="food-card">${bookmark(f)}${enlarge(f)}<a href="./food?i=${f.id}"><div class="thumb">${thumbnail(f)}</div><div class="food-copy"><small>${f.category}</small><h3>${f.name}</h3><p>${f.calories} kcal · ${f.macros.protein} g protein</p><span class="tag">${f.tags[0] || "Everyday food"}</span></div></a></article>`;
+  `<article class="food-card">${bookmark(f)}${enlarge(f)}<a href="./food?i=${f.id}"><div class="thumb">${thumbnail(f)}</div><div class="food-copy"><small>${f.category}</small><h3>${f.name}</h3><p>${f.calories} kcal / 100 g</p>
+    <div class="split-macros">${["protein","carbs","fat"].map(key=>`<span><b>${f.macros[key]}g</b>${key}</span>`).join("")}</div>
+    <span class="tag">${f.tags[0] || "Everyday food"}</span></div></a></article>`;
 export const cards = (list) =>
   list.length
     ? `<div class="food-grid">${list.map(card).join("")}</div>`
