@@ -1,5 +1,5 @@
 import {
-  base, siteUrl, foods,
+  planKey, base, siteUrl, foods,
   food,
   icon,
   param,
@@ -302,3 +302,12 @@ document.addEventListener("keydown", event => {
   event.preventDefault();
   openFinder();
 });
+
+let displayedDay = planKey();
+function refreshDay() {
+  if (displayedDay === planKey()) return;
+  displayedDay = planKey();
+  if (path === "/" || path === "/meal-plan") renderPage();
+}
+document.addEventListener("visibilitychange", refreshDay);
+setInterval(refreshDay, 30000);

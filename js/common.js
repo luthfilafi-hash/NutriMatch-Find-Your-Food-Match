@@ -11,15 +11,25 @@ export const icon = (name, size = 20) =>
   `<svg class="icon" width="${size}" height="${size}" aria-hidden="true"><use href="${siteUrl("assets/icons.svg")}#${name}"/></svg>`;
 export const param = (key) => new URLSearchParams(location.search).get(key);
 // Prefix browser storage keys so this app can share an origin with other tools.
+// Keep each local calendar day's plan separate, including pre-dashboard plans.
+export function planKey() {
+  const now = new Date();
+  return "plan-" + [now.getFullYear(), now.getMonth()+1, now.getDate()].map(n => String(n).padStart(2,"0")).join("-");
+}
+const previousPlan = localStorage.getItem("nm-plan");
+if (previousPlan && !localStorage.getItem("nm-" + planKey())) {
+  localStorage.setItem("nm-" + planKey(), previousPlan);
+  localStorage.removeItem("nm-plan");
+}
 export const read = (key, fallback) => {
   try {
-    return JSON.parse(localStorage.getItem("nm-" + key)) ?? fallback;
+    return JSON.parse(localStorage.getItem("nm-" + (key === "plan" ? planKey() : key))) ?? fallback;
   } catch {
     return fallback;
   }
 };
 export const save = (key, value) =>
-  localStorage.setItem("nm-" + key, JSON.stringify(value));
+  localStorage.setItem("nm-" + (key === "plan" ? planKey() : key), JSON.stringify(value));
 export const note =
   '<aside class="note">General information only, not medical advice. Consult a doctor or dietitian.</aside>';
 export const esc = (value) =>

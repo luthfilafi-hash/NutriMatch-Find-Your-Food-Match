@@ -31,34 +31,89 @@ const meals = [
   {stage:"Post-workout", title:"Chicken & rice bowl", ingredients:[[7,120],[15,160],[12,80]]},
   {stage:"Plant-based", title:"Tofu quinoa bowl", ingredients:[[11,150],[20,130],[19,80]]},
 ];
-function mealView(meal) {
-  const total = key => Math.round(meal.ingredients.reduce((sum,[id,grams]) => {
+function totals(entries) {
+  const result = {calories:0, protein:0, carbs:0, fat:0};
+  for (const {id,grams} of entries) {
     const item = food(id);
-    return sum + (item.macros[key] ?? item[key]) * grams / 100;
-  },0));
-  return `<div><h3>${meal.title}</h3><p>${meal.ingredients.map(([id,g]) =>
-    `<a href="./food?i=${id}">${g} g ${food(id).name}</a>`).join(" · ")}</p></div>
-    <dl>${["calories","protein","carbs","fat"].map(key =>
-    `<div><dt>${key}</dt><dd>${total(key)}${key==="calories"?" kcal":" g"}</dd></div>`).join("")}</dl>
-    <button class="btn primary" id="add-bowl">${icon("plus",16)} Add to plan</button>`;
+    if (!item) continue;
+    for (const key of Object.keys(result)) {
+      result[key] += (item.macros[key] ?? item[key]) * grams / 100;
+    }
+  }
+  return result;
+}
+const portions = meal => meal.ingredients.map(([id,grams]) => ({id,grams}));
+const rounded = n => Math.round(n * 10) / 10;
+
+function dailyStats() {
+  const plan = read("plan", []);
+  const stats = totals(plan);
+  const target = read("targets", null);
+  const progress = key => target?.[key] ? Math.min(100,stats[key]*100/target[key]) : 0;
+  const remaining = key => Math.max(0,rounded(target[key] - stats[key]));
+  return `<div class="stat-head"><h2>Daily macros</h2><a href="./calculator">${target?"Edit":"Set"} targets ${icon("arrow-up-right",15)}</a></div>
+    <div class="macro-grid"><div class="meter" style="--fill:${progress("calories")}%"><div>
+    ${icon("flame",23)}<strong>${Math.round(stats.calories)}</strong>
+    <span>${target?"of "+target.calories:""} kcal planned</span></div></div>
+    <div class="macro-lines">${["protein","carbs","fat"].map(key=>`<div>
+      <div><b>${key}</b><span>${rounded(stats[key])}${target?" / "+target[key]:""} g</span></div>
+      <div class="rail"><i style="width:${progress(key)}%"></i></div></div>`).join("")}</div></div>
+    <div class="stat-foot"><span>${target?remaining("protein")+" g protein · "+remaining("calories")+" kcal left":"Set targets to see how much is left."}</span><a href="./meal-plan">View plan →</a></div>`;
+}
+function suggestedMeal() {
+  const target = read("targets",null);
+  if (!target) return 1;
+  const current = totals(read("plan",[]));
+  if (current.protein >= target.protein) return -1;
+  const options = meals.map((meal,i)=>({i,...totals(portions(meal))}))
+    .filter(x=>x.calories <= target.calories-current.calories)
+    .sort((a,b)=>Math.abs(target.protein-current.protein-a.protein)-Math.abs(target.protein-current.protein-b.protein));
+  return options[0]?.i ?? -1;
+}
+function mealView(index) {
+  const meal = meals[index];
+  const stats = totals(portions(meal));
+  const target = read("targets", null);
+  const current = totals(read("plan",[]));
+  let label = meal.stage;
+  if (target && index === suggestedMeal()) label = "Closest protein match within calories";
+  else if (target && stats.calories+current.calories > target.calories) label = "Above remaining calories";
+  return `<div class="meal-content"><span class="meal-label">${label}</span><h2>${meal.title}</h2>
+    <p>${meal.ingredients.map(([id,g])=>`<a href="./food?i=${id}">${g} g ${food(id).name}</a>`).join(" · ")}</p>
+    <div class="meal-bottom"><strong>${Math.round(stats.calories)} kcal · ${rounded(stats.protein)} g protein</strong>
+    <button class="btn" id="add-bowl">${icon("plus",15)} Add meal</button></div></div>`;
 }
 export function initHome() {
   const section = document.querySelector("#training-meals");
-  let selected = 1;
+  let selected = Math.max(0,suggestedMeal());
+  function refresh() {
+    section.querySelectorAll("[data-meal]").forEach(button =>
+      button.setAttribute("aria-pressed", Number(button.dataset.meal) === selected));
+    const preview = section.querySelector(".meal-preview");
+    preview.dataset.choice = selected;
+    preview.innerHTML = mealView(selected);
+    document.querySelector("#today-stats").innerHTML = dailyStats();
+  }
+  refresh();
+  const add = entries => {
+    save("plan",[...read("plan",[]),...entries]);
+    refresh();
+    notify("Added to today’s plan");
+  };
   section.onclick = event => {
     const tab = event.target.closest("[data-meal]");
     if (tab) {
       selected = Number(tab.dataset.meal);
-      section.querySelectorAll("[data-meal]").forEach(button =>
-        button.setAttribute("aria-pressed", button === tab));
-      section.querySelector(".meal-preview").innerHTML = mealView(meals[selected]);
+      refresh();
+    } else if (event.target.closest("#add-bowl")) {
+      add(portions(meals[selected]));
+      section.querySelector("#add-bowl").outerHTML = link("/meal-plan","View plan");
     }
-    if (event.target.closest("#add-bowl")) {
-      const entries = meals[selected].ingredients.map(([id,grams]) => ({id,grams}));
-      save("plan", [...read("plan",[]), ...entries]);
-      notify("Meal added to your plan");
-      event.target.closest("#add-bowl").outerHTML = link("/meal-plan","View plan");
-    }
+  };
+  document.querySelector("#quick-plan").onsubmit = event => {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    add([{id:Number(fields.get("food")),grams:Number(fields.get("grams"))}]);
   };
 }
 export function home() {
@@ -72,18 +127,21 @@ export function home() {
     "Oats contain beta-glucan, a soluble fibre that helps support healthy cholesterol levels.",
     "The orange colour in sweet potatoes comes from beta-carotene, which your body can turn into vitamin A.",
   ];
-  return `<section class="hero"><div class="hero-text"><span class="eyebrow hero-label">${icon("dumbbell",19)} STRENGTH NUTRITION</span>
-  <h1>Fuel your<br><em>next lift.</em></h1>
-  <p>Plan your macros, find protein-rich foods and build meals around your training.</p>
-  <div class="actions">${link("/calculator","Set my macros")}${link("/quiz","Take the quiz","outline","sparkles")}</div></div>
-  <div class="hero-art" role="img" aria-label="Chicken, rice and broccoli bowl with gym equipment"></div></section>
+  const today = new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  return `<div class="dashboard-title"><div><span class="eyebrow">${icon("calendar-days",16)} ${today}</span><h1>Training dashboard</h1></div>
+  <a class="btn outline" href="./quiz">${icon("sparkles",17)} Find my foods</a></div>
+  <div class="training-board"><section id="today-stats" aria-live="polite"></section>
+  <section id="training-meals" aria-label="Training meals">
+    <div class="meal-tabs">${meals.map((meal,i)=>`<button data-meal="${i}">${meal.stage}</button>`).join("")}</div>
+    <div class="meal-preview" aria-live="polite"></div>
+  </section></div>
+  <form id="quick-plan"><h2>${icon("plus",19)} Quick add</h2>
+  <select aria-label="Choose food" name="food">${[...foods].sort((a,b)=>a.name.localeCompare(b.name)).map(f=>`<option value="${f.id}" ${f.id===7?"selected":""}>${f.name} · ${f.preparation}</option>`).join("")}</select>
+  <label><input name="grams" aria-label="Grams" type="number" required min="1" max="2000" value="100"> g</label>
+  <button class="btn primary">Add to plan</button></form>
   <nav class="training-goals" aria-label="Training goals">${groups[0].goals.map(goal=>
     `<a href="./recommendations?goal=${encodeURIComponent(goal.name)}">${goal.name} ${icon("arrow-up-right",15)}</a>`).join("")}</nav>
   <section class="section"><div class="section-head"><div><div class="eyebrow"><i></i> TRAINING TOOLS</div><h2>Your gym toolkit</h2></div><button class="quick-search" aria-label="Search foods" type="button" data-search>${icon("search",18)} Search foods <kbd>/</kbd></button></div><div class="tool-grid">${tools.map(([url, ic, title, copy, color]) => `<a class="tool ${color}" href="./${url}"><div class="tool-top"><span class="tool-icon">${icon(ic, 26)}</span>${icon("arrow-up-right", 18)}</div><h3>${title}</h3><p>${copy}</p></a>`).join("")}</div></section>
- <section class="section panel" id="training-meals">
- <div class="section-head"><h2>Training meals</h2><div class="chips">${meals.map((meal,i)=>
- `<button class="chip" data-meal="${i}" aria-pressed="${i===1}">${meal.stage}</button>`).join("")}</div></div>
- <div class="meal-preview" aria-live="polite">${mealView(meals[1])}</div></section>
  <section class="section" id="featured-foods" aria-label="Featured foods"></section>
  <section class="section daily"><div class="daily-feature"><div><div class="eyebrow">${icon("calendar-days", 15)} FOOD OF THE DAY</div><h2>${f.name}</h2><p>${f.health_benefits}</p><a class="textlink" href="./food?i=${f.id}">Explore food ${icon("arrow-right", 15)}</a></div><div class="day-thumb">${thumbnail(f)}</div></div><div class="fact"><span class="eyebrow">${icon("lightbulb", 17)} DID YOU KNOW?</span><h2>A bite of knowledge</h2><p>${facts[day % facts.length]}</p></div></section>`;
 }

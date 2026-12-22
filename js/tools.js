@@ -1,4 +1,5 @@
 import {
+  planKey,
   foods,
   food,
   groups,
@@ -142,12 +143,17 @@ export function initCalc() {
   };
 }
 export function planner() {
+  const dates = Object.keys(localStorage)
+    .filter(key => /^nm-plan-\d{4}-\d{2}-\d{2}$/.test(key))
+    .map(key => key.slice(8))
+    .filter(date => date < planKey().slice(5) && read("plan-"+date,[]).length)
+    .sort().reverse();
   return (
     heading(
       "Meal plan builder",
       "Build a day of meals and track the total against your daily targets.",
     ) +
-    `<div class="two-col"><section class="panel"><h2>Your foods</h2><form id="addmeal"><div class="form-grid">${field("Food", foodSelect("mealfood", 1))}${field("Amount (grams)", '<input type="number" min="1" max="2000" step="1" required id="grams" value="100">')}</div><button class="btn primary">${icon("plus", 16)} Add food</button></form><div id="meal-list"></div></section><section class="panel" id="totals"></section></div>`
+    `<div class="two-col"><section class="panel"><h2>Your foods</h2><form id="addmeal"><div class="form-grid">${field("Food", foodSelect("mealfood", 1))}${field("Amount (grams)", '<input type="number" min="1" max="2000" step="1" required id="grams" value="100">')}</div><button class="btn primary">${icon("plus", 16)} Add food</button></form><div id="meal-list"></div>${dates.length ? `<details class="previous"><summary>Previous plans</summary><label>Choose a date<select id="past-date">${options(dates)}</select></label><div id="past-foods"></div><button id="reuse" class="btn outline">Add these foods to today</button></details>` : ""}</section><section class="panel" id="totals"></section></div>`
   );
 }
 // Nutrient totals always use the catalogue reference weight of 100 grams.
@@ -177,6 +183,19 @@ export function initPlanner() {
         })
         .join("") +
       `<p><a class="textlink" href="./calculator">${t ? "Update" : "Calculate"} daily targets ${icon("arrow-right", 15)}</a></p>`;
+  }
+  if (byId("past-date")) {
+    const previous = () => read("plan-"+byId("past-date").value,[]).filter(x=>food(x.id));
+    byId("past-date").onchange = () => {
+      byId("past-foods").textContent = previous().map(x=>food(x.id).name+" · "+x.grams+" g").join(", ");
+      byId("reuse").disabled = false;
+    };
+    byId("past-date").onchange();
+    byId("reuse").onclick = () => {
+      save("plan",[...read("plan",[]),...previous()]);
+      byId("reuse").disabled = true;
+      update();
+    };
   }
   byId("addmeal").onsubmit = (e) => {
     e.preventDefault();

@@ -1357,3 +1357,83 @@ dialog::backdrop {background:#061d1890;backdrop-filter:blur(5px)}
   .training-goals {justify-content:flex-start}
   .meal-preview dl {display:grid;grid-template-columns:1fr 1fr;width:100%}
 }
+
+/* Daily training dashboard */
+.dashboard-title,.stat-head,.stat-foot,.meal-bottom,#quick-plan,.macro-lines>div>div:first-child {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+.dashboard-title {margin:4px 0 24px}
+.dashboard-title .eyebrow {text-transform:uppercase;letter-spacing:1.4px;font-size:.73rem}
+.dashboard-title h1 {font-size:clamp(32px,3.6vw,54px);letter-spacing:-.055em;margin-top:8px}
+.training-board {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#today-stats,#training-meals {min-width:0;border-radius:24px;overflow:hidden;box-shadow:var(--lift)}
+#today-stats {
+  display:flex;flex-direction:column;justify-content:space-between;gap:25px;
+  background:radial-gradient(ellipse at 0 100%,#254632,transparent 70%),#121d18;color:white;padding:28px;
+}
+.stat-head h2,#quick-plan h2 {font-size:1.29rem;letter-spacing:-.04em}
+.stat-head a,.stat-foot a {font-size:.85rem;color:var(--volt);font-weight:600}
+.stat-foot {border-top:1px solid #ffffff24;padding-top:18px;font-size:.88rem;color:#dae6da}
+.macro-grid {display:grid;grid-template-columns:40% 1fr;align-items:center;gap:6%}
+.meter {
+  width:100%;max-width:205px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--volt) var(--fill),#405746 0);
+}
+.meter>div {display:grid;justify-items:center;align-content:center;width:89%;aspect-ratio:1;border-radius:50%;background:#14231b}
+.meter strong {font-size:clamp(1.7rem,3vw,3.2rem);letter-spacing:-.05em;line-height:1.25}
+.meter svg {color:var(--volt)}
+.meter span {font-size:.74rem;color:#d4ded5;text-align:center}
+.macro-lines {display:grid;gap:20px;font-size:.91rem;text-transform:capitalize}
+.macro-lines span {font-size:.8rem;color:#d4ded5;font-variant-numeric:tabular-nums}
+.macro-lines .rail {background:#ffffff20;height:7px}
+.macro-lines>div {--accent:var(--volt)}
+.macro-lines>div:nth-child(2){--accent:#ffa976}
+.macro-lines>div:nth-child(3){--accent:#bca8ff}
+.macro-lines i,.macro-lines b:before {background:var(--accent)}
+.macro-lines b:before {content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+#training-meals {position:relative;background:#141915;color:white;display:grid}
+.meal-tabs {position:absolute;top:18px;left:18px;right:18px;display:flex;gap:5px;z-index:1;flex-wrap:wrap}
+.meal-tabs button {border-radius:30px;font-size:.8rem;font-weight:600;padding:9px 14px;background:#101713c9;backdrop-filter:blur(10px);border:1px solid #ffffff40}
+.meal-tabs button[aria-pressed=true],.meal-bottom button {background:var(--volt);color:#142016}
+#training-meals .meal-preview {border:0;padding:130px 26px 24px;display:flex;align-items:end;background:linear-gradient(#0003,transparent 20%,#080e0bea 85%),url("assets/training.webp") center 45%/cover}
+#training-meals .meal-preview[data-choice="0"],#training-meals .meal-preview[data-choice="2"] {
+ background:linear-gradient(#0003,#111c16aa 38%,#08120dfa 80%),url("assets/hero.webp") center/cover
+}
+.meal-content {width:100%}
+.meal-label {color:var(--volt);font-weight:700;font-size:.73rem;letter-spacing:1.3px;text-transform:uppercase}
+.meal-content h2 {margin:7px 0;font-size:clamp(26px,2.4vw,38px)}
+.meal-content p {color:#f0f3ec}
+.meal-bottom {margin-top:18px}
+.meal-bottom .btn {background:var(--volt);color:#142016}
+#quick-plan {margin:18px 0 5px;padding:16px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--border)}
+#quick-plan select {flex:1;min-width:160px}
+#quick-plan label {display:flex;align-items:center;gap:6px}
+#quick-plan input {margin:0;width:92px}
+#quick-plan .btn {border-radius:10px}
+@media(max-width:960px){
+ .training-board {grid-template-columns:1fr}
+ .macro-grid {grid-template-columns:32% 1fr}
+ #training-meals .meal-preview {padding-top:170px}
+}
+@media(max-width:560px){
+ #today-stats,#quick-plan {padding:17px}
+ .macro-grid {grid-template-columns:41% 1fr;gap:4%}
+ .macro-lines {gap:12px;font-size:.83rem}
+ .macro-lines>div>div:first-child {gap:2px}
+ .macro-lines span,.meter span {font-size:.69rem}
+ .meter strong {font-size:1.55rem}
+ .meter svg {width:16px;height:16px}
+ .meal-tabs {left:10px;right:10px;top:12px}
+ .meal-tabs button {font-size:11px;padding:8px}
+ #training-meals .meal-preview {padding:140px 18px 20px}
+ #quick-plan h2,#quick-plan select {flex-basis:100%}
+ .dashboard-title .btn {padding:6px 12px;min-height:34px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .meal-content {animation:reveal .25s ease-out}
+}
+.macro-lines span {text-transform:none}
+.previous {margin-top:22px}
+.previous summary {cursor:pointer;font-weight:650;margin-bottom:12px}
+#past-foods {margin:12px 0;color:var(--text)}
+#reuse:disabled {opacity:.55}
